@@ -521,14 +521,20 @@ var _ = Describe("e2e tests [PR-Blocking]", func() {
 
 			customPortOptions := &[]infrav1.PortOpts{
 				{
-					Description: ptr.To("primary"),
+					CommonPortOpts: infrav1.CommonPortOpts{
+						Description: ptr.To("primary"),
+					},
 				},
 				{
-					Description: ptr.To("trunked"),
-					Trunk:       ptr.To(true),
+					CommonPortOpts: infrav1.CommonPortOpts{
+						Description: ptr.To("trunked"),
+					},
+					Trunk: ptr.To(true),
 				},
 				{
-					SecurityGroups: []infrav1.SecurityGroupParam{{Filter: &infrav1.SecurityGroupFilter{Name: testSecurityGroupName}}},
+					CommonPortOpts: infrav1.CommonPortOpts{
+						SecurityGroups: []infrav1.SecurityGroupParam{{Filter: &infrav1.SecurityGroupFilter{Name: testSecurityGroupName}}},
+					},
 				},
 			}
 
